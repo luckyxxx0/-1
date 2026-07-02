@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Uploader - AI Summary</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <span class="material-icons">cloud_upload</span>
+                <h1>PDF Uploader</h1>
+            </div>
+
+            <div class="card-content">
+                <p class="description">Upload your PDF file to get an AI-powered summary</p>
+
+                <div class="upload-area" id="uploadArea">
+                    <span class="material-icons upload-icon">insert_drive_file</span>
+                    <p class="upload-text">Drag and drop your PDF here</p>
+                    <p class="upload-subtext">or</p>
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                        <span class="material-icons">folder_open</span>
+                        Browse Files
+                    </button>
+                    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                </div>
+
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <div class="file-details">
+                        <span class="material-icons">description</span>
+                        <div>
+                            <p class="file-name" id="fileName"></p>
+                            <p class="file-size" id="fileSize"></p>
+                        </div>
+                    </div>
+                    <button class="btn-remove" id="removeBtn">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+
+                <button class="btn-submit" id="submitBtn" disabled>
+                    <span class="material-icons">summarize</span>
+                    Generate Summary
+                </button>
+
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing your PDF...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
